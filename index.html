@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Playmanía — Tienda Gamer y Taller Técnico en Ibagué</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #07090f;
+    --bg-2: #0d121d;
+    --surface: #121826;
+    --surface-2: #182032;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --line: rgba(255, 255, 255, 0.12);
+    --line-strong: rgba(255, 255, 255, 0.24);
+    --cyan: #00e5ff;
+    --magenta: #ff2a85;
+    --lime: #a3ff12;
+    --amber: #ffb800;
+    --wa: #25d366;
+    --radius: 18px;
+    --shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.16), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(255, 42, 133, 0.16), transparent 38%),
+      radial-gradient(circle at 50% 78%, rgba(163, 255, 18, 0.08), transparent 42%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: auto, auto, auto, 36px 36px, 36px 36px;
+  }
+
+  h1, h2, h3, .display {
+    font-family: "Chakra Petch", sans-serif;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+  }
+
+  .wrap {
+    width: min(1180px, 92vw);
+    margin: 0 auto;
+  }
+
+  /* Top Nav */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    background: rgba(7, 9, 15, 0.84);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700;
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--cyan), var(--magenta));
+    color: #07090f;
+    font-weight: 800;
+    font-size: 1.05rem;
+    box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+  }
+
+  .brand-mark span.accent {
+    color: var(--cyan);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .nav-links a:hover {
+    color: var(--ink);
+  }
+
+  .nav-cta {
+    padding: 9px 16px;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    background: var(--lime);
+    color: #07090f;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(163, 255, 18, 0.32);
+  }
+
+  /* Hero Poster */
+  .hero {
+    padding: 44px 0 36px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .poster-card {
+    position: relative;
+    background: linear-gradient(155deg, rgba(24, 32, 50, 0.95), rgba(11, 15, 25, 0.98));
+    border: 2px solid var(--line-strong);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow), inset 0 0 0 1px rgba(0, 229, 255, 0.14);
+    overflow: hidden;
+  }
+
+  .poster-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 24px;
+    padding: 2px;
+    background: linear-gradient(125deg, var(--cyan), transparent 36%, var(--magenta) 72%, var(--lime));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+
+  .kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .pill-cyan {
+    background: rgba(0, 229, 255, 0.14);
+    color: var(--cyan);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+  }
+
+  .pill-mag {
+    background: rgba(255, 42, 133, 0.16);
+    color: #ff77b1;
+    border: 1px solid rgba(255, 42, 133, 0.38);
+  }
+
+  .pill-lime {
+    background: rgba(163, 255, 18, 0.14);
+    color: var(--lime);
+    border: 1px solid rgba(163, 255, 18, 0.35);
+  }
+
+  h1.hero-title {
+    font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+    line-height: 1.02;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h1.hero-title .grad {
+    background: linear-gradient(90deg, var(--cyan), #ffffff 48%, var(--magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-copy {
+    font-size: 1.03rem;
+    color: #cbd5e1;
+    max-width: 60ch;
+    margin: 0 0 24px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 13px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    background: linear-gradient(135deg, var(--cyan), #38bdf8);
+    color: #05080f;
+    box-shadow: 0 10px 28px rgba(0, 229, 255, 0.28);
+    transition: transform 0.16s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 18px;
+    border-radius: 13px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--magenta);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stat-box {
+    background: rgba(7, 9, 15, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .stat-num {
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--lime);
+  }
+
+  .stat-lbl {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Arcade Showcase Side Card */
+  .showcase-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(165deg, #161d30 0%, #0b0f19 100%);
+    border: 2px solid var(--line-strong);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .arcade-screen {
+    position: relative;
+    border-radius: 18px;
+    padding: 22px;
+    background:
+      linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(255, 42, 133, 0.14)),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 2px,
+        transparent 2px,
+        transparent 4px
+      ),
+      #070a12;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    margin-bottom: 18px;
+  }
+
+  .screen-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 14px;
+  }
+
+  .live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--lime);
+  }
+
+  .live-dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 10px var(--lime);
+  }
+
+  .controller-art {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+
+  .pad-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(18, 24, 38, 0.85);
+    border: 1px solid var(--line);
+  }
+
+  .pad-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .dpad-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .face-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    color: #07090f;
+  }
+
+  .f-tri { background: #22d3ee; }
+  .f-cir { background: #fb7185; }
+  .f-cro { background: #818cf8; }
+  .f-squ { background: #e879f9; }
+
+  .vs-badge {
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--magenta);
+    color: #fff;
+    transform: skewX(-8deg);
+  }
+
+  .screen-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .screen-sub {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .hype-ticker {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hype-quote-box {
+    background: rgba(7, 9, 15, 0.72);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--magenta);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+  }
+
+  .hype-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-chip {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .btn-chip:hover {
+    border-color: var(--cyan);
+    background: #1f2a42;
+  }
+
+  /* Dual Pillars: Tienda + Taller */
+  .section {
+    padding: 36px 0;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    text-transform: uppercase;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    max-width: 48ch;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .pillar-card {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .pillar-card.tienda {
+    border-top: 4px solid var(--cyan);
+  }
+
+  .pillar-card.taller {
+    border-top: 4px solid var(--magenta);
+  }
+
+  .pillar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .pillar-list {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+  }
+
+  .pillar-list li::before {
+    content: "▸ ";
+    color: var(--lime);
+    font-weight: 800;
+  }
+
+  /* Filter & Catalog */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    padding: 9px 15px;
+    border-radius: 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .filter-btn.active {
+    background: linear-gradient(135deg, var(--cyan), var(--magenta));
+    color: #07090f;
+    border-color: transparent;
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .item-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+
+  .item-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 229, 255, 0.45);
+  }
+
+  .item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .item-cat {
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--cyan);
+  }
+
+  .item-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--lime);
+  }
+
+  .item-title {
+    font-size: 1.18rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .item-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+
+  .item-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .item-btn:hover {
+    background: var(--cyan);
+    color: #07090f;
+    border-color: transparent;
+  }
+
+  .item-btn.selected {
+    background: var(--lime);
+    color: #07090f;
+    border-color: transparent;
+  }
+
+  /* Quote & WhatsApp Box */
+  .quote-panel {
+    background: linear-gradient(145deg, rgba(18, 24, 38, 0.96), rgba(10, 14, 24, 0.98));
+    border: 1px solid var(--line-strong);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+  }
+
+  .quote-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .selected-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 44px;
+    margin: 10px 0 16px;
+  }
+
+  .sel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: rgba(0, 229, 255, 0.14);
+    color: var(--cyan);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+  }
+
+  .sel-pill button {
+    background: none;
+    color: inherit;
+    font-weight: 800;
+    padding: 0 2px;
+  }
+
+  textarea.msg-box {
+    width: 100%;
+    min-height: 126px;
+    border-radius: 14px;
+    border: 1px solid var(--line-strong);
+    background: #070a12;
+    color: var(--ink);
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+  }
+
+  .wa-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    background: var(--wa);
+    color: #041309;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.3);
+  }
+
+  .side-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .toast {
+    margin-top: 10px;
+    min-height: 22px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--lime);
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 34px;
+    padding: 24px 0 36px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid,
+    .pillars-grid,
+    .catalog-grid,
+    .quote-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-stats,
+    .wa-actions {
+      grid-template-columns: 1fr;
+    }
+    .poster-card,
+    .showcase-card,
+    .quote-panel {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand-mark" href="#inicio">
+        <span class="brand-badge">PM</span>
+        <span>Play<span class="accent">manía</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#pilares">Tienda y Taller</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#cotizar">Cotizar</a>
+      </nav>
+      <a class="nav-cta" href="#cotizar">Cotizar en WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="poster-card">
+          <div class="kicker-row">
+            <span class="pill pill-cyan">Tienda Gamer</span>
+            <span class="pill pill-mag">Taller Técnico</span>
+            <span class="pill pill-lime">Ibagué · Tolima</span>
+          </div>
+          <h1 class="hero-title">
+            Tu consola al límite en <span class="grad">Playmanía</span>
+          </h1>
+          <p class="hero-copy">
+            Somos <strong>tienda gamer y taller técnico en Ibagué</strong>: venta de consolas, juegos físicos y digitales, discos duros y memorias USB configuradas, además de mantenimiento preventivo, reparación y programación profesional.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#catalogo">Explorar Tienda y Taller</a>
+            <a class="btn-secondary" href="#cotizar">Armar Cotización</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num">TIENDA + TALLER</div>
+              <div class="stat-lbl">Equipos, juegos y soporte técnico</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">120GB – 2TB</div>
+              <div class="stat-lbl">Discos duros y USB 64GB / 128GB</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">2 LÍNEAS</div>
+              <div class="stat-lbl">Atención directa por WhatsApp</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="showcase-card" aria-label="Vitrina de hype Playmanía">
+          <div class="arcade-screen">
+            <div class="screen-top">
+              <span>Arcade / Console Lab</span>
+              <span class="live-dot">Ibagué Activo</span>
+            </div>
+
+            <div class="controller-art" aria-hidden="true">
+              <div class="pad-cluster">
+                <div class="pad-row"><span class="dpad-btn"></span></div>
+                <div class="pad-row">
+                  <span class="dpad-btn"></span>
+                  <span class="dpad-btn"></span>
+                  <span class="dpad-btn"></span>
+                </div>
+                <div class="pad-row"><span class="dpad-btn"></span></div>
+              </div>
+              <span class="vs-badge">PLAYMANÍA</span>
+              <div class="pad-cluster">
+                <div class="pad-row"><span class="face-btn f-tri">▲</span></div>
+                <div class="pad-row">
+                  <span class="face-btn f-squ">■</span>
+                  <span class="face-btn f-cir">●</span>
+                </div>
+                <div class="pad-row"><span class="face-btn f-cro">✕</span></div>
+              </div>
+            </div>
+
+            <h2 class="screen-title" id="hypeTitle">Consolas, Juegos y Taller</h2>
+            <p class="screen-sub" id="hypeText">
+              Equipos listos para jugar, mantenimiento profundo y programación hecha a medida en Playmanía.
+            </p>
+          </div>
+
+          <div class="hype-ticker">
+            <div class="hype-quote-box" id="hypePhrase">
+              "¿Consola recalentada, falta espacio o buscas tu próximo juego? En Playmanía te dejamos todo afinado y listo para encender."
+            </div>
+            <div class="hype-controls">
+              <button class="btn-chip" type="button" id="nextHypeBtn">Cambiar frase hype</button>
+              <button class="btn-chip" type="button" id="copyHypeBtn">Copiar para estados</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="pilares">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Doble Fuerza en Ibagué</div>
+            <h2 class="section-title">Tienda Gamer y Taller Técnico</h2>
+          </div>
+          <p class="section-desc">
+            Tanto si vienes a comprar consola, juegos o almacenamiento como si necesitas servicio técnico, todo se maneja con claridad y respaldo.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card tienda">
+            <div class="pillar-head">
+              <h3 class="display" style="font-size: 1.45rem; text-transform: uppercase;">Tienda Playmanía</h3>
+              <span class="pill pill-cyan">Ventas</span>
+            </div>
+            <p style="margin: 0; color: #cbd5e1; font-size: 0.94rem;">
+              Consolas seleccionadas y catálogo de juegos para quienes buscan llegar a jugar sin complicaciones.
+            </p>
+            <ul class="pillar-list">
+              <li>Venta de consolas y accesorios gamer</li>
+              <li>Videojuegos físicos y juegos digitales</li>
+              <li>Discos duros y memorias USB listas</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card taller">
+            <div class="pillar-head">
+              <h3 class="display" style="font-size: 1.45rem; text-transform: uppercase;">Taller y Programación</h3>
+              <span class="pill pill-mag">Servicio Técnico</span>
+            </div>
+            <p style="margin: 0; color: #cbd5e1; font-size: 0.94rem;">
+              Diagnóstico honesto, limpieza interna y configuración técnica para alargar la vida útil de tu equipo.
+            </p>
+            <ul class="pillar-list">
+              <li>Mantenimiento preventivo y cambio de pasta térmica</li>
+              <li>Reparación y revisión de fallas en consolas</li>
+              <li>Programaciones, OPL, USB, avatar y emuladores</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Catálogo Interactivo</div>
+            <h2 class="section-title">Servicios y Productos</h2>
+          </div>
+          <p class="section-desc">
+            Filtra por categoría y toca los elementos que quieras cotizar para armar tu mensaje directo a WhatsApp.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar catálogo">
+          <button class="filter-btn active" type="button" data-filter="todos">Todo</button>
+          <button class="filter-btn" type="button" data-filter="tienda">Consolas y Juegos</button>
+          <button class="filter-btn" type="button" data-filter="almacenamiento">Discos Duros y USB</button>
+          <button class="filter-btn" type="button" data-filter="taller">Taller y Programación</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="cotizar">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Atención Directa</div>
+            <h2 class="section-title">Cotizador Rápido por WhatsApp</h2>
+          </div>
+          <p class="section-desc">
+            Selecciona lo que te interesa y envía el mensaje directamente a cualquiera de las dos líneas oficiales de Playmanía.
+          </p>
+        </div>
+
+        <div class="quote-panel">
+          <div class="quote-grid">
+            <div>
+              <span class="pill pill-lime">Selección Actual</span>
+              <div class="selected-list" id="selectedList"></div>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+                Puedes agregar o quitar ítems desde el catálogo o escribir tu consulta libre en el cuadro de mensaje.
+              </p>
+            </div>
+
+            <div>
+              <label for="quoteMessage" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 8px;">
+                Mensaje listo para enviar:
+              </label>
+              <textarea class="msg-box" id="quoteMessage"></textarea>
+
+              <div class="wa-actions">
+                <a class="btn-wa" id="waLink1" href="#" target="_blank" rel="noopener noreferrer">
+                  WhatsApp Línea 1 · 300 858 5377
+                </a>
+                <a class="btn-wa" id="waLink2" href="#" target="_blank" rel="noopener noreferrer">
+                  WhatsApp Línea 2 · 311 809 4441
+                </a>
+              </div>
+
+              <div class="side-actions">
+                <button class="btn-secondary" type="button" id="copyMsgBtn">Copiar mensaje</button>
+                <button class="btn-secondary" type="button" id="clearSelBtn">Limpiar selección</button>
+              </div>
+              <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong style="color: var(--ink);">Playmanía</strong> · Tienda Gamer y Taller Técnico · Ibagué, Tolima
+      </div>
+      <div>
+        Líneas WhatsApp: +57 300 8585377 · +57 311 8094441
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WA_NUMBERS = ["573008585377", "573118094441"];
+
+    const CATALOG = [
+      {
+        id: "consolas",
+        cat: "tienda",
+        catLabel: "Tienda Gamer",
+        tag: "Disponibilidad variada",
+        title: "Venta de Consolas",
+        desc: "Consolas revisadas y probadas en tienda, listas para entrega con asesoría clara según tu presupuesto y uso."
+      },
+      {
+        id: "juegos-fisicos",
+        cat: "tienda",
+        catLabel: "Tienda Gamer",
+        tag: "Físicos",
+        title: "Videojuegos Físicos",
+        desc: "Títulos físicos para diferentes generaciones de consolas, ideales para jugar o completar colección."
+      },
+      {
+        id: "juegos-digitales",
+        cat: "tienda",
+        catLabel: "Tienda Gamer",
+        tag: "Digitales",
+        title: "Videojuegos Digitales",
+        desc: "Opciones digitales con acompañamiento e indicaciones claras para instalar y disfrutar sin enredos."
+      },
+      {
+        id: "discos-duros",
+        cat: "almacenamiento",
+        catLabel: "Discos Duros",
+        tag: "120GB a 2TB",
+        title: "Venta de Discos Duros",
+        desc: "Capacidades de 120 GB, 250 GB, 320 GB, 500 GB, 1 TB y 2 TB para ampliar espacio o equipar consolas."
+      },
+      {
+        id: "memorias-usb",
+        cat: "almacenamiento",
+        catLabel: "Memorias USB",
+        tag: "64GB / 128GB",
+        title: "Memorias USB Configuradas",
+        desc: "Memorias de 64 GB y 128 GB para PS2 con OPL, juegos de Wii, avatar/soporte Xbox 360 y más consolas compatibles."
+      },
+      {
+        id: "mantenimiento",
+        cat: "taller",
+        catLabel: "Taller Técnico",
+        tag: "Preventivo",
+        title: "Mantenimiento Preventivo",
+        desc: "Limpieza interna de polvo, revisión de ventilación y cambio de pasta térmica para evitar recalentamientos."
+      },
+      {
+        id: "reparacion",
+        cat: "taller",
+        catLabel: "Taller Técnico",
+        tag: "Diagnóstico",
+        title: "Reparación de Consolas",
+        desc: "Revisión técnica y reparación de fallas de encendido, video, lectura o funcionamiento general del equipo."
+      },
+      {
+        id: "programaciones",
+        cat: "taller",
+        catLabel: "Programación",
+        tag: "Software y Carga",
+        title: "Programaciones y Configuración",
+        desc: "Configuración de sistemas, carga por USB/OPL, emuladores, avatar de Xbox 360 y ajustes según consola."
+      }
+    ];
+
+    const HYPE_SLIDES = [
+      {
+        title: "Consolas, Juegos y Taller",
+        sub: "Todo lo que mueve el mundo gamer en Ibagué: tienda, almacenamiento, programación y servicio técnico.",
+        phrase: ""¿Consola recalentada, falta espacio o buscas tu próximo juego? En Playmanía te dejamos todo afinado y listo para encender.""
+      },
+      {
+        title: "Mantenimiento Que Se Siente",
+        sub: "Limpieza a fondo, pasta térmica bien aplicada y pruebas reales para que tu equipo rinda como debe.",
+        phrase: ""No es solo soplar polvo: en Playmanía cuidamos tu consola como si fuera propia para que aguante largas sesiones.""
+      },
+      {
+        title: "Discos, USB y Juegos Listos",
+        sub: "Desde 120 GB hasta 2 TB, memorias de 64 GB y 128 GB, y juegos físicos o digitales en un solo lugar.",
+        phrase: ""Sube de nivel tu consola en Playmanía: consolas, juegos físicos y digitales, discos duros y USB listas en Ibagué.""
+      }
+    ];
+
+    let currentFilter = "todos";
+    let selectedIds = ["mantenimiento", "programaciones"];
+    let hypeIdx = 0;
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const selectedList = document.getElementById("selectedList");
+    const quoteMessage = document.getElementById("quoteMessage");
+    const waLink1 = document.getElementById("waLink1");
+    const waLink2 = document.getElementById("waLink2");
+    const toastMsg = document.getElementById("toastMsg");
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastMsg.textContent = "";
+      }, 2600);
+    }
+
+    function renderCatalog() {
+      const items = currentFilter === "todos"
+        ? CATALOG
+        : CATALOG.filter((item) => item.cat === currentFilter);
+
+      catalogGrid.innerHTML = items.map((item) => {
+        const isSel = selectedIds.includes(item.id);
+        return `
+          <article class="item-card">
+            <div>
+              <div class="item-top">
+                <span class="item-cat">${item.catLabel}</span>
+                <span class="item-tag">${item.tag}</span>
+              </div>
+              <h3 class="item-title display">${item.title}</h3>
+              <p class="item-desc">${item.desc}</p>
+            </div>
+            <button class="item-btn ${isSel ? "selected" : ""}" type="button" data-id="${item.id}">
+              ${isSel ? "Agregado a la cotización ✓" : "Agregar a cotización"}
+            </button>
+          </article>
+        `;
+      }).join("");
+
+      catalogGrid.querySelectorAll(".item-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggleItem(btn.dataset.id);
+        });
+      });
+    }
+
+    function syncWhatsAppLinks() {
+      const encoded = encodeURIComponent(quoteMessage.value.trim());
+      waLink1.href = `https://wa.me/${WA_NUMBERS[0]}?text=${encoded}`;
+      waLink2.href = `https://wa.me/${WA_NUMBERS[1]}?text=${encoded}`;
+    }
+
+    function buildDefaultMessage() {
+      const chosen = CATALOG.filter((item) => selectedIds.includes(item.id));
+      if (!chosen.length) {
+        return "Hola Playmanía (Ibagué), quisiera consultar disponibilidad y precios en tienda o taller.";
+      }
+      const lines = chosen.map((c) => `- ${c.title} (${c.tag})`).join("
+");
+      return `Hola Playmanía (Ibagué), me gustaría cotizar lo siguiente:
+${lines}
+¿Me comparten disponibilidad y detalles?`;
+    }
+
+    function renderSelected() {
+      const chosen = CATALOG.filter((item) => selectedIds.includes(item.id));
+      if (!chosen.length) {
+        selectedList.innerHTML = `<span style="color: var(--muted); font-size: 0.88rem;">Aún no has seleccionado servicios o productos.</span>`;
+      } else {
+        selectedList.innerHTML = chosen.map((item) => `
+          <span class="sel-pill">
+            ${item.title}
+            <button type="button" aria-label="Quitar ${item.title}" data-remove="${item.id}">×</button>
+          </span>
+        `).join("");
+
+        selectedList.querySelectorAll("button[data-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleItem(btn.dataset.remove);
+          });
+        });
+      }
+
+      quoteMessage.value = buildDefaultMessage();
+      syncWhatsAppLinks();
+    }
+
+    function toggleItem(id) {
+      if (selectedIds.includes(id)) {
+        selectedIds = selectedIds.filter((x) => x !== id);
+      } else {
+        selectedIds.push(id);
+      }
+      renderCatalog();
+      renderSelected();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    quoteMessage.addEventListener("input", syncWhatsAppLinks);
+
+    document.getElementById("copyMsgBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(quoteMessage.value);
+        showToast("Mensaje copiado al portapapeles.");
+      } catch {
+        quoteMessage.select();
+        document.execCommand("copy");
+        showToast("Mensaje seleccionado/copiado.");
+      }
+    });
+
+    document.getElementById("clearSelBtn").addEventListener("click", () => {
+      selectedIds = [];
+      renderCatalog();
+      renderSelected();
+      showToast("Selección limpiada.");
+    });
+
+    const hypeTitle = document.getElementById("hypeTitle");
+    const hypeText = document.getElementById("hypeText");
+    const hypePhrase = document.getElementById("hypePhrase");
+
+    document.getElementById("nextHypeBtn").addEventListener("click", () => {
+      hypeIdx = (hypeIdx + 1) % HYPE_SLIDES.length;
+      const s = HYPE_SLIDES[hypeIdx];
+      hypeTitle.textContent = s.title;
+      hypeText.textContent = s.sub;
+      hypePhrase.textContent = s.phrase;
+    });
+
+    document.getElementById("copyHypeBtn").addEventListener("click", async () => {
+      const cleanPhrase = hypePhrase.textContent.replace(/^"|"$/g, "") + " — Playmanía Ibagué";
+      try {
+        await navigator.clipboard.writeText(cleanPhrase);
+        showToast("Frase hype copiada para estados o redes.");
+      } catch {
+        showToast("No se pudo copiar automáticamente.");
+      }
+    });
+
+    renderCatalog();
+    renderSelected();
+  </script>
+</body>
+</html>
